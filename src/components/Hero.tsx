@@ -8,6 +8,7 @@ import { usePortfolio } from "@/context/PortfolioContext";
 export default function Hero() {
   const { portfolioData } = usePortfolio();
   const profileImage = portfolioData.personalInfo?.profileImage || "";
+  const resumeUrl = portfolioData.personalInfo?.resumeUrl || "";
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -120,13 +121,16 @@ export default function Hero() {
               >
                 <span>Get In Touch</span>
               </a>
-              <a
-                href="#"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl text-slate-400 hover:text-white transition-colors text-sm font-semibold"
-              >
-                <Download className="h-4 w-4" />
-                <span>Resume.pdf</span>
-              </a>
+              {resumeUrl && (
+                <a
+                  href="/api/resume"
+                  download={`${(portfolioData.personalInfo?.name || "Resume").replace(/\s+/g, "_")}_Resume.pdf`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl text-slate-400 hover:text-white transition-colors text-sm font-semibold"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Resume.pdf</span>
+                </a>
+              )}
             </motion.div>
           </div>
 

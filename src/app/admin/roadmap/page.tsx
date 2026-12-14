@@ -72,20 +72,22 @@ export default function RoadmapPage() {
   };
 
   return (
-    <div className="p-8 max-w-5xl">
-      <div className="flex items-center justify-between mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
         <div>
           <p className="text-xs text-pink-400 font-bold uppercase tracking-widest mb-1">Developer Journey</p>
           <h1 className="text-2xl font-black text-white">Roadmap</h1>
           <p className="text-slate-500 text-xs mt-1">{total} total records</p>
         </div>
-        <Link href="/admin/roadmap/create" className="flex items-center gap-2 px-4 py-2.5 bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-pink-500/20">
+        <Link href="/admin/roadmap/create" className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-pink-500/20 w-fit">
           <Plus className="h-4 w-4" /> Add Phase
         </Link>
       </div>
 
       <div className="bg-slate-900/60 border border-white/5 rounded-2xl overflow-hidden">
-        <div className="grid grid-cols-[auto_1fr_1fr_1fr_7rem] gap-4 px-5 py-3 bg-slate-900/80 border-b border-white/5">
+        <div className="overflow-x-auto">
+          <div className="min-w-[700px]">
+            <div className="grid grid-cols-[auto_1fr_1fr_1fr_7rem] gap-4 px-5 py-3 bg-slate-900/80 border-b border-white/5">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider w-10">#</span>
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phase / Title</span>
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Status</span>
@@ -127,6 +129,8 @@ export default function RoadmapPage() {
           </div>
           );
         })}
+          </div>
+        </div>
       </div>
       <Pagination page={page} pages={Math.ceil(total / PAGE_SIZE)} total={total} limit={PAGE_SIZE} onPageChange={setPage} />
     </div>

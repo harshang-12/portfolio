@@ -82,7 +82,7 @@ export default function SkillSelector({ label = "Select Skills", selected, onCha
       {loading ? (
         <div className="text-xs text-slate-500 p-4 text-center">Loading skills...</div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-1 scrollbar-thin">
           {filtered.map((skill) => {
             const isSelected = selected.includes(skill._id);
             return (

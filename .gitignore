@@ -53,6 +53,7 @@ scratch_*
 /public/*.jpeg
 /public/*.webp
 /public/*.gif
+/public/*.pdf
 
 # env files (can opt-in for committing if needed)
 .env*

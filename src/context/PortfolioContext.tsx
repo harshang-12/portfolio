@@ -49,6 +49,7 @@ export interface PersonalInfoType {
   linkedin: string;
   github: string;
   profileImage?: string;
+  resumeUrl?: string;
   bio: string;
   aboutMe: string[];
 }

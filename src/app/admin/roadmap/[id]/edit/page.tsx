@@ -57,8 +57,8 @@ export default function EditRoadmapPage() {
   if (loading) return <div className="p-8 flex justify-center items-center min-h-[300px]"><div className="w-6 h-6 border-2 border-pink-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
-    <div className="p-8 max-w-2xl">
-      <div className="flex items-center gap-3 mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link href="/admin/roadmap" className="p-2 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-white transition-colors"><ArrowLeft className="h-4 w-4" /></Link>
         <div>
           <p className="text-xs text-pink-400 font-bold uppercase tracking-widest">Roadmap</p>
@@ -67,8 +67,8 @@ export default function EditRoadmapPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-5">
-          <div className="grid grid-cols-3 gap-4">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 [&>*]:min-w-0">
             <FormField label="Phase ID">
               <Input type="number" value={form.id} onChange={e => set("id", parseInt(e.target.value) || 1)} />
             </FormField>

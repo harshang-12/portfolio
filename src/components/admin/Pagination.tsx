@@ -16,12 +16,12 @@ export default function Pagination({ page, pages, total, limit, onPageChange }: 
   const to = Math.min(page * limit, total);
 
   return (
-    <div className="flex items-center justify-between mt-6">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-6">
       <p className="text-xs text-slate-500">
         Showing <span className="text-slate-300 font-semibold">{from}–{to}</span> of{" "}
         <span className="text-slate-300 font-semibold">{total}</span> records
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center flex-wrap gap-1">
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page === 1}

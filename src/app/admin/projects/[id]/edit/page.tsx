@@ -54,8 +54,8 @@ export default function EditProjectPage() {
   if (loading) return <div className="p-8 flex justify-center items-center min-h-[300px]"><div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
-    <div className="p-8 max-w-2xl">
-      <div className="flex items-center gap-3 mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link href="/admin/projects" className="p-2 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-white transition-colors"><ArrowLeft className="h-4 w-4" /></Link>
         <div>
           <p className="text-xs text-orange-400 font-bold uppercase tracking-widest">Projects</p>
@@ -64,11 +64,11 @@ export default function EditProjectPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-5">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-5">
           <FormField label="Project Title" required>
             <Input value={form.title} onChange={e => set("title", e.target.value)} required />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Category Code">
               <Input value={form.category} onChange={e => set("category", e.target.value)} />
             </FormField>
@@ -79,7 +79,7 @@ export default function EditProjectPage() {
           <FormField label="Description">
             <TextArea value={form.description} onChange={e => set("description", e.target.value)} rows={3} />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Live URL">
               <Input value={form.liveUrl} onChange={e => set("liveUrl", e.target.value)} />
             </FormField>

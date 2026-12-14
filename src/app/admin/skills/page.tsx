@@ -83,9 +83,9 @@ export default function SkillsListPage() {
   };
 
   return (
-    <div className="p-8 max-w-5xl">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
         <div>
           <p className="text-xs text-indigo-400 font-bold uppercase tracking-widest mb-1">Master Table</p>
           <h1 className="text-2xl font-black text-white">Skills</h1>
@@ -93,15 +93,15 @@ export default function SkillsListPage() {
         </div>
         <Link
           href="/admin/skills/create"
-          className="flex items-center gap-2 px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-indigo-500/20"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-indigo-500/20 w-fit"
         >
           <Plus className="h-4 w-4" /> Add Skill
         </Link>
       </div>
 
       {/* Search */}
-      <form onSubmit={handleSearch} className="flex gap-2 mb-6">
-        <div className="relative flex-1">
+      <form onSubmit={handleSearch} className="flex flex-wrap gap-2 mb-6">
+        <div className="relative flex-1 min-w-[200px]">
           <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -123,8 +123,10 @@ export default function SkillsListPage() {
 
       {/* Table */}
       <div className="bg-slate-900/60 border border-white/5 rounded-2xl overflow-hidden">
-        {/* Table Header */}
-        <div className="grid grid-cols-[3rem_1fr_1fr_1fr_7rem] gap-4 px-5 py-3 bg-slate-900/80 border-b border-white/5">
+        <div className="overflow-x-auto">
+          <div className="min-w-[640px]">
+            {/* Table Header */}
+            <div className="grid grid-cols-[3rem_1fr_1fr_1fr_7rem] gap-4 px-5 py-3 bg-slate-900/80 border-b border-white/5">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Icon</span>
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Name</span>
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Slug (CDN)</span>
@@ -188,6 +190,8 @@ export default function SkillsListPage() {
             </div>
           ))
         )}
+          </div>
+        </div>
       </div>
 
       <Pagination page={page} pages={Math.ceil(total / PAGE_SIZE)} total={total} limit={PAGE_SIZE} onPageChange={setPage} />

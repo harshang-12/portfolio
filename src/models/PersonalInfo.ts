@@ -20,6 +20,7 @@ const PersonalInfoSchema = new Schema(
     linkedin: { type: String },
     github: { type: String },
     profileImage: { type: String },
+    resumeUrl: { type: String },
     bio: { type: String },
     aboutMe: [{ type: String }],
     services: [{ type: String }],
@@ -30,5 +31,13 @@ const PersonalInfoSchema = new Schema(
   },
   { timestamps: true }
 );
+
+if (
+  mongoose.models.PersonalInfo &&
+  (!mongoose.models.PersonalInfo.schema.path("resumeUrl") ||
+    !mongoose.models.PersonalInfo.schema.path("profileImage"))
+) {
+  mongoose.deleteModel("PersonalInfo");
+}
 
 export default mongoose.models.PersonalInfo || mongoose.model("PersonalInfo", PersonalInfoSchema);

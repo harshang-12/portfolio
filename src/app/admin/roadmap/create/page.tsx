@@ -38,8 +38,8 @@ export default function CreateRoadmapPage() {
   };
 
   return (
-    <div className="p-8 max-w-2xl">
-      <div className="flex items-center gap-3 mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link href="/admin/roadmap" className="p-2 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-white transition-colors"><ArrowLeft className="h-4 w-4" /></Link>
         <div>
           <p className="text-xs text-pink-400 font-bold uppercase tracking-widest">Roadmap</p>
@@ -48,8 +48,8 @@ export default function CreateRoadmapPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-5">
-          <div className="grid grid-cols-3 gap-4">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 [&>*]:min-w-0">
             <FormField label="Phase ID (number)">
               <Input type="number" value={form.id} onChange={e => set("id", parseInt(e.target.value) || 1)} />
             </FormField>
@@ -67,7 +67,7 @@ export default function CreateRoadmapPage() {
           <FormField label="Title" required>
             <Input value={form.title} onChange={e => set("title", e.target.value)} placeholder="Milestone name" required />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Lucide Icon Name">
               <Input value={form.iconName} onChange={e => set("iconName", e.target.value)} placeholder="Milestone, Terminal…" />
             </FormField>

@@ -12,14 +12,14 @@ interface Education {
 interface PersonalData {
   name: string; role: string; titles: string[]; location: string; locationShort: string;
   experienceYears: string; email: string; phone: string; linkedin: string; github: string;
-  profileImage: string; bio: string; aboutMe: string[]; services: string[]; softSkills: string[];
+  profileImage: string; resumeUrl: string; bio: string; aboutMe: string[]; services: string[]; softSkills: string[];
   languages: string[]; interests: string[]; education: Education[];
 }
 
 const defaultData: PersonalData = {
   name: "", role: "", titles: [], location: "", locationShort: "",
   experienceYears: "", email: "", phone: "", linkedin: "", github: "",
-  profileImage: "", bio: "", aboutMe: [], services: [], softSkills: [], languages: [], interests: [],
+  profileImage: "", resumeUrl: "", bio: "", aboutMe: [], services: [], softSkills: [], languages: [], interests: [],
   education: [],
 };
 
@@ -29,6 +29,7 @@ export default function PersonalPage() {
     ...defaultData,
     ...data,
     profileImage: data.profileImage || "",
+    resumeUrl: data.resumeUrl || "",
     titles: Array.isArray(data.titles) ? data.titles : [],
     aboutMe: Array.isArray(data.aboutMe) ? data.aboutMe : [],
     services: Array.isArray(data.services) ? data.services : [],
@@ -85,39 +86,48 @@ export default function PersonalPage() {
   if (loading) return <div className="p-8 flex justify-center items-center min-h-[300px]"><div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
-    <div className="p-8 max-w-3xl">
-      <div className="mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 sm:mb-8">
         <p className="text-xs text-indigo-400 font-bold uppercase tracking-widest mb-1">Profile</p>
         <h1 className="text-2xl font-black text-white">Personal Info</h1>
         <p className="text-slate-500 text-xs mt-1">Controls the hero section and about page content.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 w-full">
         {/* Identity */}
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-4">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-4">
           <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider flex items-center gap-2"><User className="h-3.5 w-3.5" /> Identity</h2>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Full Name" required><Input value={form.name} onChange={e => set("name", e.target.value)} placeholder="Harshang Suthar" required /></FormField>
             <FormField label="Core Role"><Input value={form.role} onChange={e => set("role", e.target.value)} placeholder="Full Stack Developer" /></FormField>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Email"><Input type="email" value={form.email} onChange={e => set("email", e.target.value)} /></FormField>
             <FormField label="Phone"><Input value={form.phone} onChange={e => set("phone", e.target.value)} /></FormField>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Location"><Input value={form.location} onChange={e => set("location", e.target.value)} placeholder="Surat, Gujarat, India" /></FormField>
             <FormField label="Experience Years"><Input value={form.experienceYears} onChange={e => set("experienceYears", e.target.value)} placeholder="3+" /></FormField>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="LinkedIn URL"><Input value={form.linkedin} onChange={e => set("linkedin", e.target.value)} /></FormField>
             <FormField label="GitHub URL"><Input value={form.github} onChange={e => set("github", e.target.value)} /></FormField>
           </div>
-          <ImageUpload
-            value={form.profileImage}
-            onChange={val => set("profileImage", val)}
-            label="Profile / Hero Photo"
-            hint="Upload your profile photo displayed in the Hero section."
-          />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 [&>*]:min-w-0">
+            <ImageUpload
+              value={form.profileImage}
+              onChange={val => set("profileImage", val)}
+              label="Profile / Hero Photo"
+              hint="Upload your photo displayed in the Hero section."
+            />
+            <ImageUpload
+              value={form.resumeUrl}
+              onChange={val => set("resumeUrl", val)}
+              accept="application/pdf,.pdf"
+              label="Resume (PDF)"
+              hint="Upload your resume PDF for the Hero download button."
+            />
+          </div>
           <FormField label="Short Bio"><TextArea value={form.bio} onChange={e => set("bio", e.target.value)} rows={2} /></FormField>
           <FormField label="Rotating Titles (comma-separated)" hint="Used in hero typewriter animation">
             <Input value={form.titles.join(", ")} onChange={e => set("titles", e.target.value.split(",").map(s => s.trim()))} placeholder="Full Stack Developer, MERN Specialist, …" />
@@ -125,7 +135,7 @@ export default function PersonalPage() {
         </div>
 
         {/* Services */}
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-3">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider">Services</h2>
             <button type="button" onClick={() => set("services", [...form.services, ""])} className="text-[10px] text-indigo-400 hover:text-indigo-300 font-bold uppercase flex items-center gap-1 cursor-pointer">
@@ -141,7 +151,7 @@ export default function PersonalPage() {
         </div>
 
         {/* Education */}
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-4">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider">Education</h2>
             <button type="button" onClick={() => set("education", [...form.education, { degree: "", school: "", location: "", graduationYear: "" }])} className="text-[10px] text-indigo-400 hover:text-indigo-300 font-bold uppercase flex items-center gap-1 cursor-pointer">
@@ -150,11 +160,11 @@ export default function PersonalPage() {
           </div>
           {form.education.map((edu, i) => (
             <div key={i} className="p-4 bg-slate-900 border border-white/5 rounded-xl space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <FormField label="Degree"><Input value={edu.degree} onChange={e => updateEdu(i, "degree", e.target.value)} placeholder="B.Tech Computer Science" /></FormField>
                 <FormField label="School"><Input value={edu.school} onChange={e => updateEdu(i, "school", e.target.value)} placeholder="University Name" /></FormField>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <FormField label="Location"><Input value={edu.location} onChange={e => updateEdu(i, "location", e.target.value)} /></FormField>
                 <FormField label="Year"><Input value={edu.graduationYear} onChange={e => updateEdu(i, "graduationYear", e.target.value)} placeholder="2024" /></FormField>
               </div>

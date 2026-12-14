@@ -47,8 +47,8 @@ export default function EditCategoryPage() {
   if (loading) return <div className="p-8 flex items-center justify-center min-h-[300px]"><div className="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
-    <div className="p-8 max-w-2xl">
-      <div className="flex items-center gap-3 mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link href="/admin/categories" className="p-2 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="h-4 w-4" />
         </Link>

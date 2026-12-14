@@ -36,16 +36,16 @@ export default function AdminDashboard() {
   }, []);
 
   return (
-    <div className="p-8 max-w-5xl">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="mb-10">
+      <div className="mb-8 sm:mb-10">
         <p className="text-xs text-indigo-400 font-bold uppercase tracking-widest mb-1">Portfolio CMS</p>
-        <h1 className="text-3xl font-black text-white">Dashboard</h1>
+        <h1 className="text-2xl sm:text-3xl font-black text-white">Dashboard</h1>
         <p className="text-slate-400 text-sm mt-2">Manage your portfolio content from one place.</p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 sm:mb-10">
         {sections.map((section) => {
           const Icon = section.icon;
           const count = stats[section.key as keyof Stats];
@@ -75,7 +75,7 @@ export default function AdminDashboard() {
           <TrendingUp className="h-4 w-4 text-indigo-400" />
           <h2 className="text-sm font-black text-white uppercase tracking-wide">Quick Actions</h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Link href="/admin/skills/create" className="flex items-center justify-between px-4 py-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-sm font-semibold text-indigo-300 hover:bg-indigo-500/15 transition-all group">
             + Add New Skill <ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
           </Link>

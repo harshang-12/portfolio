@@ -49,9 +49,9 @@ export default function CreateSkillPage() {
   };
 
   return (
-    <div className="p-8 max-w-2xl">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-center gap-3 mb-8">
+      <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link href="/admin/skills" className="p-2 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="h-4 w-4" />
         </Link>
@@ -83,11 +83,11 @@ export default function CreateSkillPage() {
           </FormField>
         </div>
 
-        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-5">
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 space-y-5">
           <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider">Brand Icon (Simple Icons CDN)</h2>
           <p className="text-[11px] text-slate-500">If you provide a slug + color, the icon will be loaded from simpleicons.org. Uploaded image takes priority over CDN.</p>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
             <FormField label="Simple Icons Slug" hint="e.g. 'react', 'mongodb', 'nodejs'">
               <Input
                 value={form.slug}

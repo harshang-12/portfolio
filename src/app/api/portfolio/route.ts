@@ -178,6 +178,7 @@ export async function GET() {
         linkedin: info.linkedin,
         github: info.github,
         profileImage: info.profileImage || "",
+        resumeUrl: info.resumeUrl || "",
         bio: info.bio,
         aboutMe: info.aboutMe || []
       },

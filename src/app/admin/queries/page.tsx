@@ -43,8 +43,8 @@ export default function QueriesPage() {
   };
 
   return (
-    <div className="p-8 max-w-4xl">
-      <div className="mb-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 sm:mb-8">
         <p className="text-xs text-sky-400 font-bold uppercase tracking-widest mb-1">Inbox</p>
         <h1 className="text-2xl font-black text-white">Contact Inquiries</h1>
         <p className="text-slate-500 text-xs mt-1">{items.length} total messages</p>
@@ -68,10 +68,10 @@ export default function QueriesPage() {
       ) : (
         <div className="space-y-4">
           {pageItems.map((q) => (
-            <div key={q._id} className="bg-slate-900/60 border border-white/5 rounded-2xl p-6 hover:border-slate-700 transition-all">
+            <div key={q._id} className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 sm:p-6 hover:border-slate-700 transition-all">
               <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-1">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
                     <h3 className="text-sm font-bold text-white">{q.name}</h3>
                     <div className="flex items-center gap-1 text-[10px] text-slate-500">
                       <Mail className="h-3 w-3" /> {q.email}

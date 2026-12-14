@@ -23,7 +23,7 @@ export function AdminTableSkeleton({ rows = 5, cols = 4 }: { rows?: number; cols
 
 export function AdminPageSkeleton() {
   return (
-    <div className="p-8 max-w-5xl animate-pulse space-y-8">
+    <div className="w-full p-4 sm:p-6 lg:p-8 animate-pulse space-y-8">
       <div className="flex items-center justify-between">
         <div className="space-y-2">
           <div className="h-3 w-24 rounded bg-slate-800" />
