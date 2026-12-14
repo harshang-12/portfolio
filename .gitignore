@@ -22,16 +22,41 @@
 
 # misc
 .DS_Store
+Thumbs.db
+desktop.ini
 *.pem
 
-# debug
+# IDE / editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# debug & caches
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.eslintcache
+.cache/
+
+# temp / scratch
+tmp/
+temp/
+scratch_*
+
+# runtime admin uploads & local custom images
+/public/public/
+/public/uploads/
+/public/*.png
+/public/*.jpg
+/public/*.jpeg
+/public/*.webp
+/public/*.gif
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

@@ -1,0 +1,293 @@
+{
+  "personalInfo": {
+    "name": "Harshang Suthar",
+    "role": "Full-Stack MERN Developer",
+    "titles": [
+      "Full-Stack MERN Developer",
+      "MERN Stack Developer",
+      "Backend & API Developer",
+      "Software Engineer"
+    ],
+    "location": "Ahmedabad, Gujarat, India",
+    "locationShort": "Ahmedabad, Gujarat",
+    "experienceYears": "2+",
+    "email": "harshang.suthar12@gmail.com",
+    "phone": "+91 7016060567",
+    "linkedin": "https://www.linkedin.com/in/harshang-suthar-71abb8230/",
+    "github": "https://github.com/harshang-12",
+    "profileImage": "",
+    "bio": "Full-Stack MERN Developer with 2 years of hands-on experience building scalable web applications using React, Node.js, Express, and MongoDB. Strong experience in designing RESTful APIs, real-time features, authentication, and background jobs.",
+    "aboutMe": [
+      "Full-Stack MERN Developer with 2 years of hands-on experience building scalable web applications using React.js, Node.js, Express.js, and MongoDB. At iBoon Technologies, I worked on client-facing and internal products featuring RESTful APIs, JWT authentication, role-based access control (RBAC), Wasabi S3-compatible storage, background jobs, and real-time WebSocket workflows.",
+      "I am actively exploring TypeScript, Next.js, Redis, and cloud deployments, and have built projects including SortASnap, Mediniv EHR System, Real-Time Chat Application, and StageSync. Proven ability to deliver production-ready solutions with clean, maintainable code in Agile/Scrum environments."
+    ]
+  },
+  "services": [
+    "Full-Stack MERN Development",
+    "RESTful API Development",
+    "Real-Time WebSocket & Socket.IO Apps",
+    "JWT & RBAC Authentication Systems",
+    "Background Jobs & Queues (BullMQ / Redis)",
+    "Database Design (MongoDB, PostgreSQL, MySQL)",
+    "Wasabi (S3-Compatible) File Storage",
+    "Responsive React & Next.js UI"
+  ],
+  "softSkills": [
+    "Communication",
+    "Team Collaboration",
+    "Problem Solving"
+  ],
+  "languages": ["Gujarati", "Hindi", "English"],
+  "interests": ["Travelling", "Reading", "Dancing", "Learning New Tech"],
+  "education": [
+    {
+      "degree": "Bachelor of Technology (B.Tech) – Information Technology",
+      "school": "Silver Oak University",
+      "location": "Ahmedabad, Gujarat",
+      "graduationYear": "2021 – 2025 | CGPA: 8.96"
+    },
+    {
+      "degree": "Higher Secondary Education (12th – Science)",
+      "school": "The J. M. Desai High School",
+      "location": "Thasra, Gujarat",
+      "graduationYear": "2021 | 69.5%"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Frontend",
+      "iconName": "Monitor",
+      "color": "group-hover:border-primary/40",
+      "items": [
+        { "name": "React.js", "iconName": "Layers" },
+        { "name": "Redux", "iconName": "Activity" },
+        { "name": "Context API", "iconName": "Cpu" },
+        { "name": "JavaScript", "iconName": "Code2" },
+        { "name": "Tailwind CSS", "iconName": "Palette" },
+        { "name": "Bootstrap", "iconName": "Layout" },
+        { "name": "Chakra UI", "iconName": "Compass" },
+        { "name": "CSS", "iconName": "FileCode" }
+      ]
+    },
+    {
+      "title": "Backend",
+      "iconName": "Server",
+      "color": "group-hover:border-secondary/40",
+      "items": [
+        { "name": "Node.js", "iconName": "Terminal" },
+        { "name": "Express.js", "iconName": "Server" }
+      ]
+    },
+    {
+      "title": "Databases",
+      "iconName": "Database",
+      "color": "group-hover:border-accent/40",
+      "items": [
+        { "name": "MongoDB", "iconName": "Database" },
+        { "name": "PostgreSQL", "iconName": "Database" },
+        { "name": "MySQL", "iconName": "Database" },
+        { "name": "Redis", "iconName": "Database" }
+      ]
+    },
+    {
+      "title": "Storage",
+      "iconName": "HardDrive",
+      "color": "group-hover:border-orange-500/40",
+      "items": [
+        { "name": "Wasabi (S3-compatible)", "iconName": "HardDrive" }
+      ]
+    },
+    {
+      "title": "Auth & Security",
+      "iconName": "Lock",
+      "color": "group-hover:border-red-500/40",
+      "items": [
+        { "name": "JWT Authentication", "iconName": "Key" },
+        { "name": "Role-Based Access Control (RBAC)", "iconName": "Users" }
+      ]
+    },
+    {
+      "title": "Tools",
+      "iconName": "Settings",
+      "color": "group-hover:border-pink-500/40",
+      "items": [
+        { "name": "Git", "iconName": "GitBranch" },
+        { "name": "GitHub", "iconName": "Code2" },
+        { "name": "Jira", "iconName": "Columns" },
+        { "name": "Zoho", "iconName": "Briefcase" },
+        { "name": "BullMQ", "iconName": "Zap" }
+      ]
+    },
+    {
+      "title": "Methodologies",
+      "iconName": "Workflow",
+      "color": "group-hover:border-teal-500/40",
+      "items": [
+        { "name": "Agile", "iconName": "Workflow" },
+        { "name": "Scrum", "iconName": "Repeat" }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp1",
+      "role": "MERN Stack Developer (Intern → Full-Time)",
+      "company": "iBoon Technologies",
+      "location": "Ahmedabad, Gujarat",
+      "period": "Sept 2023 – Apr 2025 (Full-Time from Jan 2024)",
+      "tags": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT Authentication",
+        "Role-Based Access Control (RBAC)",
+        "Wasabi (S3-compatible)",
+        "BullMQ",
+        "Jira",
+        "Zoho",
+        "Agile",
+        "Scrum"
+      ],
+      "description": [
+        "Developed and maintained full-stack web applications using the MERN stack.",
+        "Designed and implemented RESTful APIs with secure JWT-based authentication.",
+        "Implemented role-based access control (RBAC) for admin and user-level permissions.",
+        "Built reusable React components and optimized frontend performance.",
+        "Integrated file uploads using Wasabi (S3-compatible storage).",
+        "Implemented background jobs and cron tasks for scheduled operations.",
+        "Worked on client-facing projects as well as internal company products.",
+        "Collaborated with cross-functional teams following Agile/Scrum practices.",
+        "Used Jira and Zoho for sprint planning, task tracking, and delivery."
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "id": 1,
+      "phase": "Phase 1",
+      "title": "Frontend & JavaScript Foundations",
+      "status": "completed",
+      "iconName": "Terminal",
+      "summary": "Building responsive interfaces, component styling systems, and modern JavaScript fundamentals during B.Tech in Information Technology at Silver Oak University (2021–2025).",
+      "technologies": ["JavaScript", "CSS", "Tailwind CSS", "Bootstrap", "Git", "GitHub"],
+      "skillsAcquired": [
+        "Responsive UI layouts with CSS, Tailwind CSS, and Bootstrap",
+        "Modern JavaScript (ES6+), async programming, and DOM workflows",
+        "Version control branching and team collaboration with Git & GitHub",
+        "Core Information Technology foundations (B.Tech IT, CGPA 8.96)"
+      ]
+    },
+    {
+      "id": 2,
+      "phase": "Phase 2",
+      "title": "React & State Management",
+      "status": "completed",
+      "iconName": "Layers",
+      "summary": "Architecting reusable component libraries, client-side state flows, and performant user interfaces for production web applications.",
+      "technologies": ["React.js", "Redux", "Context API", "Chakra UI", "Tailwind CSS"],
+      "skillsAcquired": [
+        "Reusable React.js component architecture and custom hooks",
+        "Global state management with Redux and Context API",
+        "Accessible UI styling with Chakra UI and utility-first Tailwind CSS",
+        "Frontend performance optimization and responsive workflows"
+      ]
+    },
+    {
+      "id": 3,
+      "phase": "Phase 3",
+      "title": "Backend APIs, Auth & Databases",
+      "status": "completed",
+      "iconName": "Flame",
+      "summary": "Designing scalable RESTful APIs, relational and document schemas, S3-compatible file storage, and secure access control at iBoon Technologies.",
+      "technologies": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "PostgreSQL",
+        "MySQL",
+        "JWT Authentication",
+        "Role-Based Access Control (RBAC)",
+        "Wasabi (S3-compatible)"
+      ],
+      "skillsAcquired": [
+        "RESTful API design and middleware architecture with Node.js & Express.js",
+        "JWT-based authentication and Role-Based Access Control (RBAC)",
+        "Database modeling and optimization across MongoDB, PostgreSQL & MySQL",
+        "Object storage and file upload pipelines with Wasabi (S3-compatible)"
+      ]
+    },
+    {
+      "id": 4,
+      "phase": "Phase 4",
+      "title": "Real-Time Systems, Queues & Agile Delivery",
+      "status": "completed",
+      "iconName": "CheckCircle2",
+      "summary": "Delivering real-time communication, background job processing, cron workflows, and cross-functional Agile sprints across SortASnap, Mediniv EHR, Real-Time Chat, and StageSync.",
+      "technologies": ["Socket.IO", "WebSockets", "BullMQ", "Redis", "Jira", "Zoho", "Agile", "Scrum"],
+      "skillsAcquired": [
+        "Background job queues and async image/face-matching workflows with BullMQ + Redis",
+        "Real-time bidirectional messaging and status updates via Socket.IO & WebSockets",
+        "Scheduled cron tasks and Python microservice coordination",
+        "Agile/Scrum sprint planning and delivery with Jira and Zoho"
+      ]
+    },
+    {
+      "id": 5,
+      "phase": "Phase 5",
+      "title": "TypeScript, Next.js, Redis & Cloud Deployments",
+      "status": "current",
+      "iconName": "Milestone",
+      "summary": "Actively exploring TypeScript, Next.js, Redis, and cloud deployments to deliver type-safe, scalable, production-ready full-stack systems.",
+      "technologies": ["TypeScript", "Next.js", "Redis", "Node.js", "MongoDB"],
+      "skillsAcquired": [
+        "End-to-end static typing with TypeScript across frontend and backend",
+        "Full-stack Next.js App Router, SSR, and server-side workflows",
+        "Caching, pub/sub, and distributed queue scaling with Redis",
+        "Production cloud deployments and scalable system architecture"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "SortASnap – Face Recognition Event Platform",
+      "category": "mern",
+      "categoryLabel": "Company Project",
+      "image": "",
+      "description": "Worked on a face-recognition-based event platform used to identify and sort attendee photos. Integrated BullMQ + Redis for image processing and face-matching workflows, coordinated with a Python-based face recognition microservice, and implemented real-time updates via WebSockets.",
+      "tech": ["Node.js", "BullMQ", "Redis", "WebSockets", "Python"],
+      "liveUrl": "https://app.sortasnap.com",
+      "githubUrl": "#"
+    },
+    {
+      "title": "Mediniv EHR System",
+      "category": "mern",
+      "categoryLabel": "MERN Stack",
+      "image": "",
+      "description": "Developed a secure and scalable Electronic Health Record (EHR) system for managing patient records, appointments, and medical history with role-based access and optimized data handling using MongoDB.",
+      "tech": ["React.js", "Node.js", "Express.js", "MongoDB", "Role-Based Access Control (RBAC)"],
+      "liveUrl": "https://mediniv.com",
+      "githubUrl": "#"
+    },
+    {
+      "title": "Real-Time Chat Application",
+      "category": "mern",
+      "categoryLabel": "Node.js / Socket.IO",
+      "image": "",
+      "description": "Developed a real-time chat system using Socket.IO with Node.js backend, featuring a chat request and approval workflow before initiating conversations, JWT authentication, and optimized real-time message delivery.",
+      "tech": ["Node.js", "Socket.IO", "MongoDB", "JWT Authentication"],
+      "liveUrl": "https://realtimechatapp-drab.vercel.app",
+      "githubUrl": "https://github.com/harshang-12"
+    },
+    {
+      "title": "StageSync – Performer & Organizer Platform",
+      "category": "mern",
+      "categoryLabel": "MERN Stack",
+      "image": "",
+      "description": "Built a platform connecting event organizers with performers with backend APIs, authentication, frontend workflows, and performer applications via email and contact sharing.",
+      "tech": ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Authentication"],
+      "liveUrl": "#",
+      "githubUrl": "https://github.com/harshang-12"
+    }
+  ]
+}
