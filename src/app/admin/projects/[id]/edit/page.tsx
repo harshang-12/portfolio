@@ -26,14 +26,14 @@ export default function EditProjectPage() {
         categoryLabel: data.categoryLabel || "",
         image: data.image || "",
         description: data.description || "",
-        tech: (Array.isArray(data.tech) ? data.tech : []).filter(Boolean).map((t: any) => t._id || t),
+        tech: (Array.isArray(data.tech) ? data.tech : []).filter(Boolean).map((t: { _id?: string } | string) => (typeof t === "string" ? t : t._id || "")).filter(Boolean),
         liveUrl: data.liveUrl || "",
         githubUrl: data.githubUrl || "",
       });
     }).finally(() => setLoading(false));
   }, [id]);
 
-  const set = (field: string, val: any) => setForm(p => ({ ...p, [field]: val }));
+  const set = <K extends keyof typeof form>(field: K, val: (typeof form)[K]) => setForm(p => ({ ...p, [field]: val }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

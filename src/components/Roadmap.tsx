@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Circle, Milestone, Flame, Terminal, HelpCircle, Layers } from "lucide-react";
+import { CheckCircle2, Circle, Milestone, Flame, Terminal, Layers } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
 

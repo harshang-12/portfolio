@@ -25,7 +25,7 @@ export default function EditExperiencePage() {
         company: data.company || "",
         location: data.location || "",
         period: data.period || "",
-        tags: (Array.isArray(data.tags) ? data.tags : []).filter(Boolean).map((t: any) => t._id || t),
+        tags: (Array.isArray(data.tags) ? data.tags : []).filter(Boolean).map((t: { _id?: string } | string) => (typeof t === "string" ? t : t._id || "")).filter(Boolean),
         description: data.description?.length ? data.description : [""],
       });
     }).finally(() => setLoading(false));

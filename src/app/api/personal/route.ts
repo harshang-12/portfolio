@@ -3,6 +3,7 @@ import { dbConnect } from "@/lib/mongodb";
 import PersonalInfo from "@/models/PersonalInfo";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 async function checkAuth() {
   const cookieStore = await cookies();
@@ -15,8 +16,8 @@ export async function GET() {
     await dbConnect();
     const info = await PersonalInfo.findOne();
     return NextResponse.json(info || {});
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
@@ -32,7 +33,7 @@ export async function PUT(request: Request) {
       info = await PersonalInfo.create(body);
     }
     return NextResponse.json(info);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 400 });
   }
 }

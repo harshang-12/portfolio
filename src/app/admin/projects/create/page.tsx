@@ -17,7 +17,7 @@ export default function CreateProjectPage() {
     liveUrl: "#", githubUrl: "#",
   });
 
-  const set = (field: string, val: any) => setForm(p => ({ ...p, [field]: val }));
+  const set = <K extends keyof typeof form>(field: K, val: (typeof form)[K]) => setForm(p => ({ ...p, [field]: val }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

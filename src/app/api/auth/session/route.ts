@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 export async function GET() {
   try {
@@ -16,7 +17,7 @@ export async function GET() {
     }
 
     return NextResponse.json({ authenticated: true, username: payload.username });
-  } catch (error: any) {
-    return NextResponse.json({ authenticated: false, error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ authenticated: false, error: getErrorMessage(error) }, { status: 500 });
   }
 }

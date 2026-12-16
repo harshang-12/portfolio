@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { ArrowRight, Download, Zap, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
@@ -14,9 +14,13 @@ export default function Hero() {
   useEffect(() => {
     setImgError(false);
   }, [profileImage]);
-  const titles = portfolioData.personalInfo?.titles?.length
-    ? portfolioData.personalInfo.titles
-    : [portfolioData.personalInfo?.role || "Full Stack Developer"];
+  const titles = useMemo(
+    () =>
+      portfolioData.personalInfo?.titles?.length
+        ? portfolioData.personalInfo.titles
+        : [portfolioData.personalInfo?.role || "Full Stack Developer"],
+    [portfolioData.personalInfo?.titles, portfolioData.personalInfo?.role]
+  );
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);

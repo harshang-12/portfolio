@@ -4,6 +4,7 @@ import Project from "@/models/Project";
 import "@/models/Skill";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 async function checkAuth() {
   const cookieStore = await cookies();
@@ -29,8 +30,8 @@ export async function GET(request: Request) {
     ]);
 
     return NextResponse.json({ items, total, page, limit, pages: Math.ceil(total / limit) });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     const item = await Project.create(body);
     const populated = await Project.findById(item._id).populate("tech", "name image slug color iconName");
     return NextResponse.json(populated, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 400 });
   }
 }

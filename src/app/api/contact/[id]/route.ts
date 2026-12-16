@@ -3,6 +3,7 @@ import { dbConnect } from "@/lib/mongodb";
 import ContactQuery from "@/models/ContactQuery";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 export async function DELETE(
   request: Request,
@@ -20,7 +21,7 @@ export async function DELETE(
     
     await ContactQuery.findByIdAndDelete(id);
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

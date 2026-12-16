@@ -58,7 +58,7 @@ export default function PersonalPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const set = (field: keyof PersonalData, val: any) => setForm(p => ({ ...p, [field]: val }));
+  const set = <K extends keyof PersonalData>(field: K, val: PersonalData[K]) => setForm(p => ({ ...p, [field]: val }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

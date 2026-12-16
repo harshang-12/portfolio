@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { dbConnect } from "@/lib/mongodb";
 import PersonalInfo from "@/models/PersonalInfo";
+import { getErrorMessage } from "@/lib/error";
 
 export async function GET() {
   try {
@@ -34,7 +35,7 @@ export async function GET() {
         "Cache-Control": "no-store",
       },
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error?.message || "Failed to download resume" }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error, "Failed to download resume") }, { status: 500 });
   }
 }

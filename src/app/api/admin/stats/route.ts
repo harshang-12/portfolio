@@ -8,6 +8,7 @@ import Experience from "@/models/Experience";
 import Project from "@/models/Project";
 import Roadmap from "@/models/Roadmap";
 import ContactQuery from "@/models/ContactQuery";
+import { getErrorMessage } from "@/lib/error";
 
 export async function GET() {
   try {
@@ -36,7 +37,7 @@ export async function GET() {
       roadmap,
       queries,
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

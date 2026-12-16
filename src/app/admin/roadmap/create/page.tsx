@@ -15,7 +15,7 @@ export default function CreateRoadmapPage() {
     iconName: "Milestone", summary: "", technologies: [] as string[], skillsAcquired: "",
   });
 
-  const set = (field: string, val: any) => setForm(p => ({ ...p, [field]: val }));
+  const set = <K extends keyof typeof form>(field: K, val: (typeof form)[K]) => setForm(p => ({ ...p, [field]: val }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +57,7 @@ export default function CreateRoadmapPage() {
               <Input value={form.phase} onChange={e => set("phase", e.target.value)} placeholder="Phase 1" />
             </FormField>
             <FormField label="Status">
-              <Select value={form.status} onChange={e => set("status", e.target.value)}>
+              <Select value={form.status} onChange={e => set("status", e.target.value as "completed" | "current" | "upcoming")}>
                 <option value="completed">Completed</option>
                 <option value="current">Current</option>
                 <option value="upcoming">Upcoming</option>

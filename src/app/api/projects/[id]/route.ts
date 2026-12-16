@@ -6,6 +6,7 @@ import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { promises as fs } from "fs";
 import path from "path";
+import { getErrorMessage } from "@/lib/error";
 
 async function checkAuth() {
   const cookieStore = await cookies();
@@ -20,8 +21,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const item = await Project.findById(id).populate("tech", "name image slug color iconName");
     if (!item) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json(item);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
@@ -35,8 +36,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       .populate("tech", "name image slug color iconName");
     if (!item) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json(item);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 400 });
   }
 }
 
@@ -58,7 +59,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
     await Project.findByIdAndDelete(id);
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

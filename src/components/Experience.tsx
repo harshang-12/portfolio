@@ -5,16 +5,6 @@ import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp } from "lucide-reac
 import { motion, AnimatePresence } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
 
-interface ExperienceItem {
-  id: string;
-  role: string;
-  company: string;
-  location: string;
-  period: string;
-  tags: { _id: string; name: string }[];
-  description: string[];
-}
-
 export default function Experience() {
   const { portfolioData } = usePortfolio();
   const experiences = portfolioData.experience || [];

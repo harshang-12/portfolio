@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { GraduationCap, Briefcase, Heart, Globe, Award, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { GraduationCap, Briefcase, Heart, Globe, Sparkles } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export default function About() {
@@ -56,7 +55,7 @@ export default function About() {
                 Services I Offer
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {services.map((service, index) => (
+                {services.map((service) => (
                   <div
                     key={service}
                     className="flex items-center space-x-3 p-3 rounded-2xl bg-white/5 border border-white/5 text-sm text-slate-300 font-medium hover:border-secondary/20 hover:bg-slate-950/60 transition-all duration-300"

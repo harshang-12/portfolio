@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { signToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 export async function POST(request: Request) {
   try {
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ error: "Invalid credentials" }, { status: 400 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

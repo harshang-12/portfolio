@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 export async function POST(request: Request) {
   try {
@@ -27,12 +28,12 @@ export async function POST(request: Request) {
     try {
       await fs.unlink(filePath);
       console.log(`Successfully deleted file from disk: ${filePath}`);
-    } catch (err: any) {
-      console.warn(`File could not be deleted from disk (it may have been deleted already): ${err.message}`);
+    } catch (err: unknown) {
+      console.warn(`File could not be deleted from disk (it may have been deleted already): ${getErrorMessage(err)}`);
     }
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

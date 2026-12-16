@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
 
 export async function POST(request: Request) {
   try {
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
     // Return the route relative to public
     const fileRoute = `/public/${filename}`;
     return NextResponse.json({ success: true, url: fileRoute });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

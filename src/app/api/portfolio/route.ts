@@ -9,6 +9,26 @@ import Project from "@/models/Project";
 import portfolioData from "@/data/portfolio.json";
 import { verifyToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { getErrorMessage } from "@/lib/error";
+
+interface PopulatedSkill {
+  _id: string;
+  name: string;
+  iconName?: string;
+  slug?: string;
+  color?: string;
+  image?: string;
+}
+
+interface RefItem {
+  _id?: string;
+}
+
+function extractObjectIds(items?: RefItem[]): string[] {
+  return (items || [])
+    .map((item) => item?._id)
+    .filter((id): id is string => Boolean(id && /^[0-9a-fA-F]{24}$/.test(id)));
+}
 
 const skillMap: Record<string, { slug: string; color: string }> = {
   "react.js": { slug: "react", color: "61DAFB" },
@@ -66,7 +86,7 @@ export async function GET() {
       });
 
       // Seed Skill lookup documents
-      const seededSkills = new Map<string, any>();
+      const seededSkills = new Map<string, { _id: unknown }>();
       for (const cat of portfolioData.skills) {
         for (const item of cat.items) {
           const nameLower = item.name.toLowerCase();
@@ -200,7 +220,7 @@ export async function GET() {
         title: cat.title,
         iconName: cat.iconName,
         color: cat.color,
-        items: ((cat.skills as any[]) || []).filter(Boolean).map(s => ({
+        items: ((cat.skills as PopulatedSkill[]) || []).filter(Boolean).map(s => ({
           _id: s._id,
           name: s.name,
           iconName: s.iconName,
@@ -216,7 +236,7 @@ export async function GET() {
         company: exp.company,
         location: exp.location,
         period: exp.period,
-        tags: ((exp.tags as any[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
+        tags: ((exp.tags as PopulatedSkill[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
         description: exp.description || []
       })),
       roadmap: roadmap.map(rm => ({
@@ -227,7 +247,7 @@ export async function GET() {
         status: rm.status,
         iconName: rm.iconName,
         summary: rm.summary,
-        technologies: ((rm.technologies as any[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
+        technologies: ((rm.technologies as PopulatedSkill[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
         skillsAcquired: rm.skillsAcquired || []
       })),
       projects: projects.map(p => ({
@@ -237,15 +257,15 @@ export async function GET() {
         categoryLabel: p.categoryLabel,
         image: p.image,
         description: p.description,
-        tech: ((p.tech as any[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
+        tech: ((p.tech as PopulatedSkill[]) || []).filter(Boolean).map(t => ({ _id: t._id, name: t.name })),
         liveUrl: p.liveUrl,
         githubUrl: p.githubUrl
       }))
     };
 
     return NextResponse.json(responseData);
-  } catch (error: any) {
-    console.warn("Database connection failed. Falling back to static JSON structure:", error.message);
+  } catch (error: unknown) {
+    console.warn("Database connection failed. Falling back to static JSON structure:", getErrorMessage(error));
     // Standard mock structure matching dynamic schema shape
     const mockData = {
       ...portfolioData,
@@ -312,7 +332,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Update PersonalInfo
-    let info = await PersonalInfo.findOne();
+    const info = await PersonalInfo.findOne();
     const infoPayload = {
       ...body.personalInfo,
       services: body.services,
@@ -335,7 +355,7 @@ export async function POST(request: Request) {
           title: cat.title,
           iconName: cat.iconName,
           color: cat.color,
-          skills: (cat.items || []).map((it: any) => it?._id).filter((id: string) => id && id.match(/^[0-9a-fA-F]{24}$/))
+          skills: extractObjectIds(cat.items)
         });
       }
     }
@@ -350,7 +370,7 @@ export async function POST(request: Request) {
           company: exp.company,
           location: exp.location,
           period: exp.period,
-          tags: (exp.tags || []).map((t: any) => t?._id).filter((id: string) => id && id.match(/^[0-9a-fA-F]{24}$/)),
+          tags: extractObjectIds(exp.tags),
           description: exp.description
         });
       }
@@ -367,7 +387,7 @@ export async function POST(request: Request) {
           status: rm.status,
           iconName: rm.iconName,
           summary: rm.summary,
-          technologies: (rm.technologies || []).map((t: any) => t?._id).filter((id: string) => id && id.match(/^[0-9a-fA-F]{24}$/)),
+          technologies: extractObjectIds(rm.technologies),
           skillsAcquired: rm.skillsAcquired
         });
       }
@@ -383,7 +403,7 @@ export async function POST(request: Request) {
           categoryLabel: p.categoryLabel,
           image: p.image,
           description: p.description,
-          tech: (p.tech || []).map((t: any) => t?._id).filter((id: string) => id && id.match(/^[0-9a-fA-F]{24}$/)),
+          tech: extractObjectIds(p.tech),
           liveUrl: p.liveUrl,
           githubUrl: p.githubUrl
         });
@@ -391,7 +411,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

@@ -22,7 +22,7 @@ export default function EditCategoryPage() {
           title: data.title || "",
           iconName: data.iconName || "",
           color: data.color || "",
-          skills: (Array.isArray(data.skills) ? data.skills : []).filter(Boolean).map((s: any) => s._id || s),
+          skills: (Array.isArray(data.skills) ? data.skills : []).filter(Boolean).map((s: { _id?: string } | string) => (typeof s === "string" ? s : s._id || "")).filter(Boolean),
         });
       })
       .finally(() => setLoading(false));

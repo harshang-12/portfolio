@@ -26,13 +26,13 @@ export default function EditRoadmapPage() {
         status: data.status || "upcoming",
         iconName: data.iconName || "",
         summary: data.summary || "",
-        technologies: (Array.isArray(data.technologies) ? data.technologies : []).filter(Boolean).map((t: any) => t._id || t),
+        technologies: (Array.isArray(data.technologies) ? data.technologies : []).filter(Boolean).map((t: { _id?: string } | string) => (typeof t === "string" ? t : t._id || "")).filter(Boolean),
         skillsAcquired: (Array.isArray(data.skillsAcquired) ? data.skillsAcquired : []).join(", "),
       });
     }).finally(() => setLoading(false));
   }, [id]);
 
-  const set = (field: string, val: any) => setForm(p => ({ ...p, [field]: val }));
+  const set = <K extends keyof typeof form>(field: K, val: (typeof form)[K]) => setForm(p => ({ ...p, [field]: val }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,7 +76,7 @@ export default function EditRoadmapPage() {
               <Input value={form.phase} onChange={e => set("phase", e.target.value)} />
             </FormField>
             <FormField label="Status">
-              <Select value={form.status} onChange={e => set("status", e.target.value)}>
+              <Select value={form.status} onChange={e => set("status", e.target.value as "completed" | "current" | "upcoming")}>
                 <option value="completed">Completed</option>
                 <option value="current">Current</option>
                 <option value="upcoming">Upcoming</option>

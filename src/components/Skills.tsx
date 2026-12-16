@@ -22,13 +22,7 @@ import {
   Columns,
   Briefcase,
   Workflow,
-  Repeat,
-  Activity,
-  Palette,
-  Layout,
-  Compass,
-  FileCode,
-  Terminal
+  Repeat
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
@@ -176,7 +170,7 @@ export default function Skills() {
     color: cat.color,
     skills: (cat.items || []).filter(Boolean).map(item => ({
       name: item.name,
-      icon: getSkillIconElement(item.name, item.slug, item.color, (item as any).image)
+      icon: getSkillIconElement(item.name, item.slug, item.color, item.image)
     }))
   }));
 
