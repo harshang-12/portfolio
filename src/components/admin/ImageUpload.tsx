@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { Upload, Trash2, Image as ImageIcon, FileText, ExternalLink } from "lucide-react";
 
 interface ImageUploadProps {
@@ -83,7 +84,7 @@ export default function ImageUpload({
 
       <div className="flex items-start gap-3 min-w-0">
         {/* Preview */}
-        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center overflow-hidden shrink-0">
+        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center overflow-hidden shrink-0">
           {value ? (
             isPdfValue ? (
               <div className="flex flex-col items-center justify-center text-indigo-400">
@@ -91,7 +92,7 @@ export default function ImageUpload({
                 <span className="text-[9px] font-bold uppercase mt-0.5">PDF</span>
               </div>
             ) : (
-              <img src={value} alt="preview" className="w-full h-full object-contain p-1" />
+              <Image src={value} alt="preview" fill sizes="64px" unoptimized className="object-contain p-1" />
             )
           ) : isPdfOnly ? (
             <FileText className="h-6 w-6 text-slate-600" />

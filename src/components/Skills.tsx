@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Monitor,
   Server,
@@ -112,21 +113,19 @@ function getCategoryIcon(name: string) {
   }
 }
 
+function SkillBrandImage({ src, alt }: { src: string; alt: string }) {
+  return <Image src={src} alt={alt} width={20} height={20} unoptimized className="h-5 w-5 object-contain" />;
+}
+
 function getSkillIconElement(name: string, slug?: string, color?: string, image?: string) {
   // Priority 1: Uploaded custom icon/image
   if (image) {
-    return <img src={image} alt={name} className="h-5 w-5 object-contain" />;
+    return <SkillBrandImage src={image} alt={name} />;
   }
 
   // Priority 2: Simple Icons CDN by slug
   if (slug) {
-    return (
-      <img
-        src={`https://cdn.simpleicons.org/${slug}/${color || 'FFFFFF'}`}
-        alt={name}
-        className="h-5 w-5 object-contain"
-      />
-    );
+    return <SkillBrandImage src={`https://cdn.simpleicons.org/${slug}/${color || "FFFFFF"}`} alt={name} />;
   }
 
   const lower = name.toLowerCase();
@@ -137,24 +136,18 @@ function getSkillIconElement(name: string, slug?: string, color?: string, image?
   if (matchKey) {
     const mapping = skillMap[matchKey];
     if (mapping.slug) {
-      return (
-        <img
-          src={`https://cdn.simpleicons.org/${mapping.slug}/${mapping.color}`}
-          alt={name}
-          className="h-5 w-5 object-contain"
-        />
-      );
+      return <SkillBrandImage src={`https://cdn.simpleicons.org/${mapping.slug}/${mapping.color}`} alt={name} />;
     } else if (mapping.fallbackIcon) {
       return getLucideIcon(mapping.fallbackIcon, `h-5 w-5 ${mapping.fallbackClass}`);
     }
   }
 
   // Priority 4: Dynamic brand fallback attempts
-  if (lower.includes("react")) return <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="h-5 w-5 object-contain" />;
-  if (lower.includes("next")) return <img src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="Next.js" className="h-5 w-5 object-contain" />;
-  if (lower.includes("node")) return <img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="Node.js" className="h-5 w-5 object-contain" />;
-  if (lower.includes("express")) return <img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express" className="h-5 w-5 object-contain" />;
-  if (lower.includes("mongodb")) return <img src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB" className="h-5 w-5 object-contain" />;
+  if (lower.includes("react")) return <SkillBrandImage src="https://cdn.simpleicons.org/react/61DAFB" alt="React" />;
+  if (lower.includes("next")) return <SkillBrandImage src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="Next.js" />;
+  if (lower.includes("node")) return <SkillBrandImage src="https://cdn.simpleicons.org/nodedotjs/339933" alt="Node.js" />;
+  if (lower.includes("express")) return <SkillBrandImage src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express" />;
+  if (lower.includes("mongodb")) return <SkillBrandImage src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB" />;
 
   // Priority 5: Lucide icon fallback
   return getLucideIcon("CheckCircle2", "h-5 w-5 text-slate-400");

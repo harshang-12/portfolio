@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { CheckCircle, Search, X } from "lucide-react";
 import { fetchAdminJson, getAdminCache } from "@/lib/adminCache";
 
@@ -45,8 +46,8 @@ export default function SkillSelector({ label = "Select Skills", selected, onCha
   );
 
   const getIcon = (skill: Skill) => {
-    if (skill.image) return <img src={skill.image} alt={skill.name} className="h-4 w-4 object-contain" />;
-    if (skill.slug) return <img src={`https://cdn.simpleicons.org/${skill.slug}/${skill.color || "FFFFFF"}`} alt={skill.name} className="h-4 w-4 object-contain" />;
+    if (skill.image) return <Image src={skill.image} alt={skill.name} width={16} height={16} unoptimized className="h-4 w-4 object-contain" />;
+    if (skill.slug) return <Image src={`https://cdn.simpleicons.org/${skill.slug}/${skill.color || "FFFFFF"}`} alt={skill.name} width={16} height={16} unoptimized className="h-4 w-4 object-contain" />;
     return <div className="h-4 w-4 rounded-full bg-slate-600" />;
   };
 

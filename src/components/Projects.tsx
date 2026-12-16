@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ExternalLink, Tag, FolderKanban } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { motion, AnimatePresence } from "framer-motion";
@@ -93,11 +94,14 @@ export default function Projects() {
                 {/* Project Image */}
                 <div className="relative w-full aspect-video overflow-hidden bg-slate-950 border-b border-white/5 flex items-center justify-center">
                   {project.image && !brokenImages[project.title] ? (
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      unoptimized
                       onError={() => setBrokenImages((prev) => ({ ...prev, [project.title]: true }))}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-85 group-hover:opacity-100"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-85 group-hover:opacity-100"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/30 flex items-center justify-center">

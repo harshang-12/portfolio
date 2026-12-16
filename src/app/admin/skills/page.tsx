@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, Pencil, Trash2, Search, Database } from "lucide-react";
 import Pagination from "@/components/admin/Pagination";
 import { AdminTableSkeleton } from "@/components/admin/AdminSkeleton";
@@ -77,8 +78,8 @@ export default function SkillsListPage() {
   };
 
   const getIcon = (skill: Skill) => {
-    if (skill.image) return <img src={skill.image} alt={skill.name} className="h-7 w-7 object-contain" />;
-    if (skill.slug && skill.color) return <img src={`https://cdn.simpleicons.org/${skill.slug}/${skill.color}`} alt={skill.name} className="h-7 w-7 object-contain" />;
+    if (skill.image) return <Image src={skill.image} alt={skill.name} width={28} height={28} unoptimized className="h-7 w-7 object-contain" />;
+    if (skill.slug && skill.color) return <Image src={`https://cdn.simpleicons.org/${skill.slug}/${skill.color}`} alt={skill.name} width={28} height={28} unoptimized className="h-7 w-7 object-contain" />;
     return <Database className="h-5 w-5 text-slate-500" />;
   };
 

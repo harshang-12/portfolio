@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import { ArrowRight, Download, Zap, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
@@ -151,11 +152,14 @@ export default function Hero() {
 
               <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/10 bg-slate-950/80 flex items-center justify-center">
                 {profileImage && !imgError ? (
-                  <img
+                  <Image
                     src={profileImage}
                     alt={portfolioData.personalInfo.name || "Harshang Suthar"}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 340px"
+                    unoptimized
                     onError={() => setImgError(true)}
-                    className="w-full h-full object-cover opacity-95 transition-transform duration-700 hover:scale-105"
+                    className="object-cover opacity-95 transition-transform duration-700 hover:scale-105"
                   />
                 ) : (
                   <div className="w-full h-full bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/40 flex items-center justify-center">

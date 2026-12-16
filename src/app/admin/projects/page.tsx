@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, Pencil, Trash2, FolderKanban } from "lucide-react";
 import Pagination from "@/components/admin/Pagination";
 import { AdminTableSkeleton } from "@/components/admin/AdminSkeleton";
@@ -101,8 +102,8 @@ export default function ProjectsPage() {
           const tech = (project.tech ?? []).filter((t): t is { _id: string; name: string } => Boolean(t));
           return (
           <div key={project._id} className="grid grid-cols-[4rem_1fr_1fr_1fr_7rem] gap-4 px-5 py-4 border-b border-white/5 last:border-0 hover:bg-white/2 transition-colors items-center">
-            <div className="w-14 h-10 rounded-lg bg-slate-800 border border-white/5 overflow-hidden">
-              {project.image ? <img src={project.image} alt={project.title} className="w-full h-full object-cover" /> : <FolderKanban className="h-5 w-5 text-slate-600 m-auto mt-2.5" />}
+            <div className="relative w-14 h-10 rounded-lg bg-slate-800 border border-white/5 overflow-hidden">
+              {project.image ? <Image src={project.image} alt={project.title} fill sizes="56px" unoptimized className="object-cover" /> : <FolderKanban className="h-5 w-5 text-slate-600 m-auto mt-2.5" />}
             </div>
             <div>
               <p className="text-sm font-semibold text-white">{project.title}</p>
